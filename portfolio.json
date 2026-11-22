@@ -1,0 +1,38 @@
+{
+    "slug": "lumora",
+    "title": "Lumora",
+    "description": {
+        "es": "Lumora es un estudio de imágenes con IA al estilo de un chat: escribís lo que querés ver y la imagen llega como respuesta. También edita imágenes con instrucciones: subís hasta 3 fotos y pedís el cambio, como poner una cara en un flyer, cambiar un texto o pasarlo a acuarela. Hay dos diferencias con los servicios comerciales: los modelos son abiertos (Z-Image Turbo y Qwen Image Edit) y corren en una PC hogareña con una NVIDIA de 12 GB, y la web vive en un hosting compartido común. Las dos partes se conectan por un túnel de Cloudflare, sin abrir puertos. Está pensada para un grupo chico: cada persona se registra, el administrador la aprueba y desde ese momento tiene una cuota diaria de imágenes privadas.",
+        "en": "Lumora is a chat-style AI image studio: you write what you want to see and the image comes back as the reply. It also edits images from instructions: you upload up to 3 photos and ask for the change, such as putting a face on a flyer, changing a text or turning it into a watercolor. It differs from commercial services in two ways: the models are open (Z-Image Turbo and Qwen Image Edit) and run on a home PC with a 12 GB NVIDIA card, and the web app lives on ordinary shared hosting. The two sides connect through a Cloudflare tunnel, with no open ports. It is meant for a small group: each person signs up, the administrator approves them, and from then on they have a daily quota of private images."
+    },
+    "repo_url": "https://github.com/pablomandile/lumora",
+    "technologies": [
+        "Laravel",
+        "PHP",
+        "Vue.js",
+        "Tailwind CSS",
+        "MySQL",
+        "Python",
+        "z-image-turbo (Alibaba)",
+        "Qwen",
+        "Cloudflare",
+        "PWA",
+        "Claude Code"
+    ],
+    "logo": "public/icons/icon-512.png",
+    "demo": {
+        "url": "https://lumora.bambudev.com.ar",
+        "login_path": "/login",
+        "demo_button": null,
+        "email": null,
+        "password": null,
+        "expect": "Lumora"
+    },
+    "screenshots": [
+        { "name": "galeria", "path": "/galeria" },
+        { "name": "estudio", "path": "/estudio" },
+        { "name": "portada", "path": "/" }
+    ],
+    "mobile": false,
+    "ocultar": []
+}
