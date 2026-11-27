@@ -241,7 +241,7 @@ cambia quién responde el DNS.
    de Windows y arranca solo.
 4. En la pestaña **Public Hostnames** del túnel agregá:
     - `lumora-gpu` . `bambudev.com.ar` → Service **HTTP** → `127.0.0.1:8766`
-    - (opcional) `escribelo-gpu` . `bambudev.com.ar` → **HTTP** → `127.0.0.1:8765`
+    - `escribelo-gpu` . `bambudev.com.ar` → **HTTP** → `127.0.0.1:8765` (worker de escribelo)
     - `docbrainer-gpu` . `bambudev.com.ar` → **HTTP** → `localhost:11434`, con **HTTP Host Header**
       `localhost:11434` (en _Additional application settings → HTTP Settings_; si no, Ollama responde
       403). Es el Ollama de la PC para DocBrainer. Ollama no pide credenciales, así que ese hostname
@@ -276,9 +276,9 @@ LUMORA_GPU_URL=https://lumora-gpu.bambudev.com.ar
 LUMORA_GPU_TOKEN=el-mismo-token
 ```
 
-**Escribelo:** si agregaste `escribelo-gpu`, poné `https://escribelo-gpu.bambudev.com.ar` como URL
-del worker en los Ajustes de admin de escribelo. Así deja de depender del quick tunnel que cambia de
-dirección. Es opcional: el quick tunnel de escribelo puede seguir como está.
+**Escribelo:** usa `https://escribelo-gpu.bambudev.com.ar` como URL del worker (en su `.env` y en
+los Ajustes de admin). Su `escribelo-funcionando.bat` ya no levanta un quick tunnel: usa este. El
+quick tunnel queda solo como plan B si este túnel se cae.
 
 ---
 
