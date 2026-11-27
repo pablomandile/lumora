@@ -65,6 +65,7 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
         ->middleware('throttle:60,1')
         ->name('images.download');
     Route::patch('imagenes/{image}/favorita', [ImageController::class, 'favorite'])->name('images.favorite');
+    Route::delete('imagenes', [ImageController::class, 'destroyMany'])->name('images.destroy-many');
     Route::delete('imagenes/{image}', [ImageController::class, 'destroy'])->name('images.destroy');
 
     Route::get('adjuntos/{attachment}', [AttachmentController::class, 'show'])->name('attachments.show');

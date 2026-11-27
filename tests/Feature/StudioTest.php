@@ -205,3 +205,21 @@ it('marca favorita y borra solo imágenes propias', function () {
     // Borrada, ya no se sirve.
     $this->actingAs($owner)->get(route('images.show', $image))->assertNotFound();
 });
+
+it('borra varias imágenes a la vez, solo las propias', function () {
+    $owner = User::factory()->create();
+    $first = doneGeneration($owner)->image;
+    $second = doneGeneration($owner)->image;
+    $kept = doneGeneration($owner)->image;
+    $foreign = doneGeneration(User::factory()->create())->image;
+
+    $this->actingAs($owner)
+        ->delete(route('images.destroy-many'), ['ids' => [$first->id, $second->id, $foreign->id]])
+        ->assertRedirect()
+        ->assertInertiaFlash('toast.message', 'Se eliminaron 2 imágenes.');
+
+    expect(Image::query()->pluck('id')->all())->toEqualCanonicalizing([$kept->id, $foreign->id])
+        ->and(Image::onlyTrashed()->pluck('id')->all())->toEqualCanonicalizing([$first->id, $second->id]);
+
+    $this->actingAs($owner)->delete(route('images.destroy-many'), ['ids' => []])->assertSessionHasErrors('ids');
+});

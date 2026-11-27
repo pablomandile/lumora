@@ -92,6 +92,29 @@ class ImageController extends Controller
         return back();
     }
 
+    /** Borrado de varias a la vez desde la galería. Solo toca las propias. */
+    public function destroyMany(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'ids' => ['required', 'array', 'min:1', 'max:500'],
+            'ids.*' => ['string', 'max:26'],
+        ]);
+
+        $deleted = 0;
+        $request->user()->images()->whereIn('id', array_unique($data['ids']))
+            ->each(function (Image $image) use (&$deleted) {
+                // A la papelera, igual que de a una.
+                $image->delete();
+                $deleted++;
+            });
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => $deleted === 1
+            ? 'Imagen eliminada.'
+            : "Se eliminaron {$deleted} imágenes."]);
+
+        return back();
+    }
+
     private function file(string $path, string $mime): StreamedResponse
     {
         abort_unless(Storage::disk('local')->exists($path), 404);
