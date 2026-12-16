@@ -228,7 +228,7 @@ it('lo que los textos prometen de las imágenes subidas coincide con el código'
     // Se achican y pierden los metadatos (lo prueba EditarImagenesTest) y se borran a diario.
     expect($politica)->toContain('les borramos los datos ocultos')
         ->and(AttachmentStore::MAX_SIDE)->toBeLessThanOrEqual(2048);
-    $schedule = collect(app(Schedule::class)->events())->map(fn ($e) => $e->command)->implode(' ');
+    $schedule = collect(app(Schedule::class)->events())->map(fn ($e) => $e->description)->implode(' ');
     expect($schedule)->toContain('attachments:prune');
 });
 

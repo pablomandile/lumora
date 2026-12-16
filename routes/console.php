@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Generations\GenerationService;
 use App\Services\Generations\QuotaExceededException;
 use App\Services\ImageEngine\GpuMonitor;
+use Illuminate\Console\Command;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -158,6 +159,19 @@ Artisan::command('attachments:prune {--dry-run : Solo muestra cuántas se borrar
     return 0;
 })->purpose('Borra las imágenes de entrada (fotos subidas) que ya no usa ningún pedido');
 
-Schedule::command('gpu:probe')->everyMinute()->withoutOverlapping();
-Schedule::command('images:prune')->dailyAt('04:00');
-Schedule::command('attachments:prune')->dailyAt('04:10');
+/*
+ * Las tareas corren con `Schedule::call()` y no con `Schedule::command()`:
+ * `command()` lanza otro PHP con proc_open, y en el hosting compartido el límite
+ * de procesos lo rechaza cada tanto (`posix_spawn() failed: Operation not
+ * permitted`): el log dice que la tarea falló, pero nunca arrancó. `call()` corre
+ * en el mismo proceso. El `name()` es obligatorio para `withoutOverlapping()` y
+ * es lo que muestra `schedule:list`.
+ */
+$tarea = fn (string $comando): Closure => fn (): bool => Artisan::call($comando) === Command::SUCCESS;
+
+// Con la PC apagada `gpu:probe` sale con 1: es un estado normal, no una tarea fallida.
+Schedule::call(function () {
+    Artisan::call('gpu:probe');
+})->name('gpu:probe')->everyMinute()->withoutOverlapping();
+Schedule::call($tarea('images:prune'))->name('images:prune')->dailyAt('04:00');
+Schedule::call($tarea('attachments:prune'))->name('attachments:prune')->dailyAt('04:10');
